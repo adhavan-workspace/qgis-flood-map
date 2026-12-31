@@ -1,0 +1,21 @@
+# Python and notebook clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+
+# Working folders made when the project is rerun
+work/
+_round*_backup/
+*.zip
+exports/
+
+# Big raw data, downloaded by the scripts (see README)
+data/raw/Copernicus_DSM_*
+data/raw/overture_roads_*

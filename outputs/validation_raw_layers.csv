@@ -1,0 +1,7 @@
+layer,auc_all_land,auc_built_up_only
+elevation (ground DEM),0.616,0.593
+elevation (surface DEM),0.597,0.593
+height above nearest river (HAND),0.436,0.454
+distance to main river,0.538,0.546
+distance to lake/tank/marsh,0.588,0.63
+slope,0.526,0.521

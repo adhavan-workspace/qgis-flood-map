@@ -1,0 +1,3 @@
+AHP-weighted map vs a map with equal weights (0.2 each), land cells only.
+Same class: 57.1%
+Within one class: 100.0%

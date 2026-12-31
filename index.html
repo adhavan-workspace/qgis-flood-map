@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIS flood susceptibility map of south Chennai · Adhavan S K</title>
+<meta name="description" content="A flood susceptibility map of 661 km² of south Chennai built in QGIS by weighted overlay with AHP weights, tested against places flooded in 2015 and 2023, with road, river-crossing and site checks for civil engineers.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:light-dark(#fbfcfd,#0d141c);--alt:light-dark(#eef3f7,#121c27);--ink:light-dark(#0f1b26,#e7eef5);--mute:light-dark(#4f5d6b,#97a6b5);--line:light-dark(#d6dfe7,#22303e);--card:light-dark(#fff,#101924);--acc:light-dark(#e2620d,#ff8a3d)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px max(5vw,16px) 56px}
+nav{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;margin-bottom:28px}nav a{color:var(--mute)}
+h1{font-family:Archivo,Inter,sans-serif;font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 14px}
+.lede{color:var(--mute);max-width:70ch;font-size:18px;margin:0 0 24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin:0 0 28px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:2px 0 0;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 32px}
+.btns a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:inherit;font-weight:600}
+.btns a.p{background:var(--acc);border-color:var(--acc);color:#fff}
+figure{margin:0 0 26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}figure img{width:100%;height:auto;display:block;border-radius:8px}
+figcaption{font-size:14px;color:var(--mute);padding-top:8px}
+.note{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="https://adhavan-workspace.github.io/">Adhavan S K · portfolio</a><a href="https://adhavan-workspace.github.io/#projects">All projects</a><a href="https://github.com/adhavan-workspace/qgis-flood-map">GitHub</a></nav>
+<h1>GIS flood susceptibility map of south Chennai</h1>
+<p class="lede">A flood susceptibility map of 661 km² of south Chennai built in QGIS by weighted overlay with AHP weights, tested against places flooded in 2015 and 2023, with road, river-crossing and site checks for civil engineers.</p>
+<dl class="facts"><div><dt>High or very high</dt><dd>19.6% of land, 25% of built-up land</dd></div><div><dt>Test against 2015/2023 floods</dt><dd>lift 2.06, AUC 0.66</dd></div><div><dt>Roads</dt><dd>194 km of major road in high-risk land</dd></div><div><dt>Crossings</dt><dd>116 road-river crossings, 36 priority A</dd></div></dl>
+<div class="btns"><a class="p" href="https://github.com/adhavan-workspace/qgis-flood-map">Code and files on GitHub</a><a href="GUIDE.html">Step-by-step QGIS guide</a><a href="outputs/project_one_pager.pdf">One-page summary (PDF)</a><a href="outputs/flood_susceptibility_map.pdf">Map (PDF)</a><a href="https://github.com/adhavan-workspace/qgis-flood-map/blob/main/CRITIQUE_LOG.md">Review log</a></div>
+<figure><img src="outputs/flood_susceptibility_map.png" alt="Flood susceptibility map" loading="lazy"><figcaption>Flood susceptibility map</figcaption></figure><figure><img src="outputs/civil_engineering_map.png" alt="Roads, crossings and sites on the map" loading="lazy"><figcaption>Roads, crossings and sites on the map</figcaption></figure>
+<p class="note">Tools: QGIS 3.34 LTR, Python (rasterio, geopandas). A screening map built from open data, not an official flood map or a design level. Every number on this page comes from the files in the repository and can be rerun.</p>
+</div>
+</body>
+</html>

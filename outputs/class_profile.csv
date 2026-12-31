@@ -1,0 +1,6 @@
+class,median_ground_level_m,median_dist_to_river_m,median_dist_to_lake_tank_m,pct_built_up
+Very low,32.5,2666,902,6
+Low,20.7,1398,870,35
+Moderate,14.1,844,785,60
+High,5.5,531,570,66
+Very high,2.4,189,161,57

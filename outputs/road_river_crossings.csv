@@ -1,0 +1,117 @@
+road_class,road_name,water_class,water_name,flood_class,catchment_km2,catchment_note,priority,lon,lat
+secondary,Kotturpuram Bridge,river,Adyar River,Very high,661.9,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.24375,13.02595
+primary,Grand Southern Trunk Road,river,Adyar River,Very high,648.4,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.22506,13.01716
+secondary,Abraham Bridge,river,Adyar River,Very high,647.8,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.21728,13.01712
+primary,Jafferkhanpet Bridge,river,Adyar River,Very high,642.2,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.20782,13.02685
+primary,Mount - Poonamallee - Avadi Road,river,Adyar River,Very high,632.6,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.18619,13.01927
+tertiary,road to Manapakkam,river,Adyar River,Very high,624.4,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.18207,13.01523
+tertiary,New Cowl Bazaar Bridge,river,Adyar River,High,601.7,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.1488,12.99434
+primary,Poonamallee - Kundrathur - Pallavaram Road,river,Adyar River,High,566.6,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.12015,12.98586
+primary,Grand Southern Trunk Road,river,Cooum River (கூவம் ஆறு),Very high,344.1,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.27505,13.07244
+secondary,St. Andrews Bridge,river,Cooum River (கூவம் ஆறு),Very high,338.3,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.26592,13.07629
+secondary,Harris Bridge,river,Cooum River (கூவம் ஆறு),Very high,337.6,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.269,13.06836
+secondary,Commander-In-Chief Bridge,river,Cooum River (கூவம் ஆறு),Very high,335.2,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.26058,13.06367
+motorway,Chennai Port-Maduravoyal Expressway,stream,,Very high,332.6,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.2557,13.06288
+secondary,College Bridge,river,Cooum River (கூவம் ஆறு),Very high,332.1,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.25454,13.06707
+primary,McNichols Road,river,Cooum River (கூவம் ஆறு),Very high,331.1,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.24272,13.06826
+tertiary,Choolaimedu High Road,river,Cooum River (கூவம் ஆறு),Very high,329.6,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.23175,13.0682
+secondary,Thirumudivakkam High Road,river,Adyar River,High,323.6,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.11033,12.96567
+secondary,Tambaram - Somangalam Road,river,Adyar River,High,296.8,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.09484,12.93769
+primary,EVR Periyar Salai,river,Cooum River (கூவம் ஆறு),High,287.2,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.22214,13.07417
+secondary,Anna Nagar Bridge,river,Cooum River (கூவம் ஆறு),High,277.7,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.21776,13.08073
+tertiary,Maduvankarai Bridge,river,Cooum River (கூவம் ஆறு),High,276.4,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.21193,13.07794
+motorway,Chennai Port–Maduravoyal Expressway,river,Cooum River (கூவம் ஆறு),High,275.7,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.20434,13.07766
+primary,Inner Ring Road,river,Cooum River (கூவம் ஆறு),High,275.2,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.19886,13.07785
+tertiary,,river,Cooum River (கூவம் ஆறு),High,271.8,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.19077,13.07502
+secondary,Thiruvalluvar Saalai,river,Cooum River (கூவம் ஆறு),High,268.9,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.18209,13.07203
+tertiary,,river,Cooum River (கூவம் ஆறு),High,266.9,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.17395,13.06795
+tertiary,200 Feet Bypass Road,river,Cooum River (கூவம் ஆறு),High,228.8,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.16083,13.06309
+secondary,Thiruverkadu - Ambattur Road,river,Cooum River (கூவம் ஆறு),High,223.2,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.13847,13.06213
+tertiary,,river,Cooum River (கூவம் ஆறு),High,218.7,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.12389,13.06686
+primary,Rajiv Gandhi Salai,river,Okkiyam Maduvu,Very high,170.9,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.23083,12.92376
+tertiary,,river,Cooum River (கூவம் ஆறு),High,136.2,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.04178,13.09108
+primary,Semmozhi Salai,river,,Very high,80.9,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.21302,12.90348
+primary,Pallavaram - Thoraipakkam Road,river,,Very high,71.8,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.21791,12.94896
+tertiary,Nookampalayam Link Road,river,,Very high,56.0,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.21021,12.8796
+tertiary,,river,,Very high,55.7,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.20771,12.87547
+primary,Major Mukund Varadharajan Salai,river,,Very high,19.3,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",A: large catchment in High/Very high land,80.2162,12.9639
+motorway,Chennai Port–Maduravoyal Expressway,river,North River,Very high,3.7,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",B: High/Very high land,80.28404,13.07113
+tertiary,,stream,,High,3.5,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",B: High/Very high land,80.20929,13.01695
+primary,Grand Southern Trunk Road,river,North River,Very high,3.4,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",B: High/Very high land,80.28179,13.07865
+secondary,Water Works Road,stream,,High,2.1,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",B: High/Very high land,80.20748,13.01299
+secondary,பல்லவன் சாலை,river,North River,Very high,1.7,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",B: High/Very high land,80.27528,13.07924
+tertiary,Greams Road,stream,,High,1.4,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",B: High/Very high land,80.25431,13.06275
+primary,Santhome High Road,stream,Adyar Creek,Very high,1.3,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",B: High/Very high land,80.27268,13.02317
+tertiary,Nookampalayam Road,stream,,Very high,0.2,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",B: High/Very high land,80.19774,12.89416
+tertiary,Vinobaji Nagar 11th Street,stream,,High,0.1,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",B: High/Very high land,80.15177,12.93626
+primary,Durgabai Deshmukh Road,river,Adyar River,Very high,0.0,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",B: High/Very high land,80.25914,13.01399
+primary,Kalaingar Karunanidhi Salai,canal,Buckingham Kaalvaai,Very high,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.23887,12.89946
+tertiary,Pandian salai,canal,Buckingham Kaalvaai,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.24839,12.94958
+secondary,Kundrathur Main Road,canal,,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.08496,13.02034
+secondary,Pachaiyappan Street,canal,Maruthur Gopalan Ramachandran Nagar Canal,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.19729,13.03099
+tertiary,K Karunanidhi Road,canal,Maruthur Gopalan Ramachandran Nagar Canal,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.20072,13.03178
+tertiary,Lakshmanasamy Salai,canal,Maruthur Gopalan Ramachandran Nagar Canal,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.20431,13.03821
+secondary,Anna Main Road,canal,Maruthur Gopalan Ramachandran Nagar Canal,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.20398,13.03607
+primary,Jawaharlal Nehru Road (100 Feet Road),canal,Virugambakkam Canal,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.21154,13.06117
+motorway,Chennai Port-Maduravoyal Expressway,canal,Virugambakkam Canal,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.22845,13.0681
+motorway,Chennai Port-Maduravoyal Expressway,canal,Buckingham Canal,Very high,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.28389,13.06957
+tertiary,Gangai Amman Koil Street,canal,Jafferkhanpet Canal,Very high,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.21232,13.0252
+primary,Grand Southern Trunk Road,canal,Mambalam Canal,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.2293,13.02498
+tertiary,Mopparappan Street,canal,Mambalam Canal,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.23709,13.03169
+tertiary,Annasalai Street,canal,Mambalam Canal,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.23409,13.03114
+tertiary,Vanniar Street,canal,Trustpuram Canal,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.22614,13.05872
+tertiary,Vada Agaram Road,canal,Virugambakkam Canal,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.22564,13.06707
+secondary,Gopathi Narayanaswami Road,canal,Mambalam Canal,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.2471,13.04927
+tertiary,Vijayaraghavachari Road,canal,Mambalam Canal,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.24678,13.04303
+secondary,Sir Thyagaraya Road,canal,Mambalam Canal,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.24587,13.03951
+tertiary,Greenways Road,canal,Buckingham Kaalvaai,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.25287,13.02212
+tertiary,Canal Bank Road,canal,Buckingham Kaalvaai,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.24833,13.01526
+primary,Sardar Patel Road,canal,Buckingham Kaalvaai,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.248,13.00666
+tertiary,Indira Nagar 2nd Avenue,canal,Buckingham Kaalvaai,Very high,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.25024,12.9945
+tertiary,,canal,Buckingham Kaalvaai,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.24956,12.99745
+tertiary,Kannagam Road,canal,,Very high,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.24161,12.9897
+primary,West Avenue Road,canal,Buckingham Kaalvaai,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.252,12.9879
+secondary,Lattice Bridge,canal,Buckingham Kaalvaai,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.2535,12.98185
+tertiary,Kamarajar Salai,canal,Buckingham Kaalvaai,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.25806,13.02465
+secondary,RA Puram 2nd Main Road,canal,Buckingham Kaalvaai,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.26038,13.02701
+secondary,St Mary's Road,canal,Buckingham Kaalvaai,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.26095,13.02923
+tertiary,Venkatesa Agraharam Road,canal,Buckingham Kaalvaai,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.26428,13.03327
+secondary,RK Mutt Road,canal,Buckingham Kaalvaai,Very high,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.26778,13.03586
+tertiary,Barbers Bridge,canal,Buckingham Kaalvaai,Very high,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.27444,13.04165
+primary,Dr Radhakrishnan Salai,canal,Buckingham Kaalvaai,Very high,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.2762,13.04329
+tertiary,Avvai Shanmugam Salai,canal,Buckingham Kaalvaai,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.27714,13.04662
+secondary,Besant Road,canal,Buckingham Kaalvaai,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.27892,13.05089
+tertiary,Bharathi Salai,canal,Buckingham Kaalvaai,Very high,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.28038,13.05772
+secondary,Wallajah Road,canal,Buckingham Kaalvaai,Very high,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.28085,13.06439
+tertiary,Swami Sivananda Salai,canal,Buckingham Canal,Very high,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.28249,13.06781
+primary,General Hospital Road,canal,Buckingham Canal,Very high,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.27498,13.0816
+secondary,Elephant Gate Bridge Road,canal,Buckingham Canal,High,,"canal: catchment not meaningful, check with drainage records",B: High/Very high land,80.27439,13.09263
+motorway,Outer Ring Road,river,Adyar River,Moderate,278.3,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.07714,12.92137
+tertiary,Varadharajapuram - Mudichur Road,river,Adyar River,Moderate,263.2,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.06967,12.92064
+primary,வானகரம் - அம்பத்தூர் - புழல் சாலை,river,Cooum River (கூவம் ஆறு),Moderate,228.3,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.15175,13.06209
+secondary,Kundrathur Road,river,Chembrampakkam Surplus to Adayar,Moderate,226.7,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.10238,12.97046
+primary,ORR Service Road,river,Chembrampakkam Surplus to Adayar,Moderate,224.8,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.08956,12.97652
+primary,Kodambakkam – Sriperumbudur Road,river,Chembrampakkam Surplus to Adayar,Moderate,219.9,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.08406,12.9946
+primary,Mount - Poonamallee - Avadi Road,river,Cooum River (கூவம் ஆறு),Moderate,177.2,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.10878,13.08421
+motorway,Outer Ring Road,river,Cooum River (கூவம் ஆறு),Low,137.3,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.05202,13.09941
+primary,Tambaram - Manimangalamr - Sriperumbudur Road,river,Adyar River,Moderate,132.0,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.06491,12.91613
+secondary,,stream,Joins with Chembarampakkam Surplus,Moderate,121.1,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.04644,12.93185
+primary,Marmalong Bridge - Irumbuliyur - Vandalur - Mudichur - Oragadam - Walajabad Road,river,Adyar River,Moderate,67.3,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.05843,12.89528
+tertiary,Adhanur-Padappai Link Road,river,Adyar River,Moderate,67.3,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.05588,12.89508
+tertiary,Kilambakkam - Adhanur Road,stream,,Moderate,48.3,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.06004,12.86971
+tertiary,,stream,,Moderate,18.5,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.05946,12.86055
+tertiary,Erikarai road,stream,,Moderate,16.2,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.05384,12.85039
+tertiary,,stream,,Moderate,13.3,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.108,13.06798
+primary,Poonamallee - Kundrathur - Pallavaram Road,stream,Chembarampakkam water for irrigation,Moderate,5.3,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.10013,13.00445
+motorway,Outer Ring Road,stream,Chembarampakkam water for irrigation,Moderate,4.5,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.09097,13.00711
+secondary,Kundrathur Main Road,stream,Chembarampakkam water for irrigation,Moderate,3.8,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.08831,13.00853
+motorway,Outer Ring Road,stream,,Moderate,0.3,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.09027,13.00529
+primary,Kodambakkam – Sriperumbudur Road,stream,Chembarampakkam water for irrigation,Moderate,0.1,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.10451,13.00492
+secondary,Naduveerapattu Road,stream,,Moderate,0.0,"DEM catchment, at least this (cut at hydrology box edge; below controlled tanks the natural peak is reduced)",C: routine,80.04975,12.94298
+trunk,,canal,,Moderate,,"canal: catchment not meaningful, check with drainage records",C: routine,80.04605,13.0368
+motorway,Outer Ring Road,canal,Chembarambakkam irrigation canal,Moderate,,"canal: catchment not meaningful, check with drainage records",C: routine,80.0932,13.02166
+primary,Poonamallee - Kundrathur - Pallavaram Road,canal,Chembarambakkam irrigation canal,Moderate,,"canal: catchment not meaningful, check with drainage records",C: routine,80.10567,13.0213
+tertiary,Chinnapanicheri Road,canal,Chembarambakkam irrigation canal,Moderate,,"canal: catchment not meaningful, check with drainage records",C: routine,80.12116,13.01653
+tertiary,,canal,Chembarambakkam irrigation canal,Moderate,,"canal: catchment not meaningful, check with drainage records",C: routine,80.13085,13.01605
+tertiary,Vallavan Nagar Main Road,canal,Virugambakkam Canal,Moderate,,"canal: catchment not meaningful, check with drainage records",C: routine,80.19319,13.06193
+secondary,Kaliamman Koil Street,canal,Virugambakkam Canal,Moderate,,"canal: catchment not meaningful, check with drainage records",C: routine,80.19595,13.06071

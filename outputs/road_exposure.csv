@@ -1,0 +1,4 @@
+road_group (centreline km; divided roads count once per direction),total_km,Very low_km,Low_km,Moderate_km,High_km,Very high_km,pct_high_or_very_high
+"Major (motorway, trunk, primary)",764.8,12.0,210.2,348.5,157.1,36.9,25.4
+"District (secondary, tertiary)",1084.4,26.6,283.8,507.5,216.9,49.5,24.6
+"Local (residential, service, other)",9888.9,227.3,2801.0,4598.2,1885.7,376.7,22.9

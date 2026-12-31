@@ -1,0 +1,9 @@
+factor,weight
+elevation,0.38
+dist_rivers,0.221
+dist_water,0.221
+landcover,0.117
+slope,0.061
+
+lambda_max,5.026
+consistency_ratio,0.006

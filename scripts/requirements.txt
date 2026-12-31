@@ -1,0 +1,11 @@
+# Python 3.10 or newer
+numpy
+scipy
+rasterio
+geopandas
+shapely
+pyproj
+matplotlib
+pysheds
+pyarrow
+markdown

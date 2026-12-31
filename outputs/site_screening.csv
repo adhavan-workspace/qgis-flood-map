@@ -1,0 +1,4 @@
+site,flood_class,approx_dem_level_m_not_for_design,dist_to_river_m,dist_to_lake_tank_m,screening_action
+"Example site 1: near Pallikaranai Marsh (illustrative, locality centre)",High,4.8,1012,930,"Build only after a site flood study: check 2015 and 2023 water levels with neighbours and the local body, raise plinth, no basement, on-site drainage."
+"Example site 2: Madipakkam (illustrative, locality centre)",Moderate,9.6,2131,331,Normal design plus a check of local flood history and road level; design site drainage to the nearest storm drain.
+"Example site 3: St. Thomas Mount (illustrative, locality centre)",Low,19.2,1158,1415,Normal practice; design site drainage.

@@ -1,0 +1,1102 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Flood susceptibility map of south Chennai in QGIS</title><style>body{font-family:Segoe UI,Arial,sans-serif;max-width:880px;margin:2em auto;padding:0 1em;line-height:1.55;color:#222}table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #bbb;padding:4px 9px;text-align:left}th{background:#eef3f8}code{background:#f3f3f3;padding:1px 4px;border-radius:3px}pre{background:#f3f3f3;padding:10px;overflow-x:auto}blockquote{border-left:4px solid #2b83ba;margin:1em 0;padding:.3em 1em;background:#f4f9fd}h2{border-bottom:2px solid #ddd;padding-bottom:3px;margin-top:2em}img{max-width:100%;border:1px solid #ddd}</style></head><body><h1>Flood susceptibility map of south Chennai in QGIS: a step-by-step guide</h1>
+<p><strong>Time:</strong> about 4 evenings. <strong>Software:</strong> QGIS 3.34 LTR or newer, free, plus Excel.</p>
+<h2>What you will make, and why</h2>
+<p>You will make a map that splits south Chennai, from Tambaram and Mudichur to the coast, into five classes from <strong>very low</strong> to <strong>very high</strong> chance of flooding. Then you will use it the way a civil engineer would: to see which roads, bridges, culverts and building sites sit in risky land.</p>
+<p>This is a <strong>flood susceptibility map</strong>. It shows <em>where water is likely to collect</em>, based on the ground: how low it is, how close it is to rivers, canals and tanks, and what covers it. It does not predict one particular storm, its depth, or how often it happens. Say this clearly in interviews: it is a <strong>screening tool</strong>, the first step before a proper hydrological study.</p>
+<p><strong>Why a flood map, and why here?</strong> Everyone remembers the 2015 floods and Cyclone Michaung in December 2023. That gives you something rare in a student project: real flood reports to <strong>test your map against</strong>. A map you have tested, with known weak spots, is worth far more in an interview than a pretty map.</p>
+<h3>What you will be able to say at the end</h3>
+<ul>
+<li>About 25% of the built-up land in the area (83 km²) is High or Very high.</li>
+<li>Places reported flooded in 2015 or 2023 are about <strong>twice as likely</strong> to be marked High or Very high as land in general.</li>
+<li>36 road crossings over rivers sit in risky land with a large upstream catchment, led by the Adyar bridges.</li>
+<li>Where the map fails (the western suburbs) and why.</li>
+</ul>
+<h3>The method in one paragraph</h3>
+<p>Five <strong>factors</strong> make a place flood-prone. Each one becomes a map. Every 30 m × 30 m cell of every map gets a <strong>score from 1 (safe) to 5 (risky)</strong>. <strong>AHP</strong> decides how much each factor counts, as <strong>weights</strong> that add up to 1. Adding the five scores with those weights gives a number from 1 to 5 for every cell, cut into five classes. Then you <strong>test</strong> the result against reported floods and <strong>use</strong> it for roads, crossings and sites.</p>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Why it matters</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ground elevation</td>
+<td>Water ends up on low ground</td>
+<td>0.38</td>
+</tr>
+<tr>
+<td>Distance to rivers and canals</td>
+<td>Land next to the Adyar, Buckingham Canal and others floods when they overflow</td>
+<td>0.22</td>
+</tr>
+<tr>
+<td>Distance to lakes and tanks (eris), 2 ha or bigger</td>
+<td>Tanks overflow or breach onto nearby land</td>
+<td>0.22</td>
+</tr>
+<tr>
+<td>Land cover</td>
+<td>Roofs and roads send water off fast; trees soak it up</td>
+<td>0.12</td>
+</tr>
+<tr>
+<td>Slope</td>
+<td>Flat land drains slowly (weak here, see Part D)</td>
+<td>0.06</td>
+</tr>
+</tbody>
+</table>
+<h3>What is in the kit folder (<code>04-qgis</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>Folder / file</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GUIDE.md</code> / <code>GUIDE.html</code></td>
+<td>This guide</td>
+</tr>
+<tr>
+<td><code>CRITIQUE_LOG.md</code></td>
+<td>Every problem found in three rounds of review and how it was fixed. Read it: it is your interview preparation.</td>
+</tr>
+<tr>
+<td><code>data/raw/</code></td>
+<td>Elevation tiles, land cover, OpenStreetMap rivers/tanks/roads (via Overture Maps)</td>
+</tr>
+<tr>
+<td><code>data/flood_reports.csv</code></td>
+<td>11 places reported flooded in 2015 or 2023, with sources</td>
+</tr>
+<tr>
+<td><code>data/candidate_sites.csv</code></td>
+<td>Three example sites for the screening exercise</td>
+</tr>
+<tr>
+<td><code>data/processed/</code></td>
+<td>Every in-between layer from the reference run, so you can compare yours</td>
+</tr>
+<tr>
+<td><code>outputs/</code></td>
+<td>Reference maps, the final rasters and every result table</td>
+</tr>
+<tr>
+<td><code>qgis/flood_class_style.qml</code></td>
+<td>Colour style for the class map</td>
+</tr>
+<tr>
+<td><code>scripts/</code></td>
+<td>The same workflow in Python (Part K)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule for learning:</strong> do every step yourself in QGIS first. Open the matching file in <code>data/processed/</code> or <code>outputs/</code> only to check, or when stuck. Your numbers will be close to the reference, not identical, because some QGIS tools work slightly differently from the Python ones.</p>
+<hr />
+<h2>Part A. Set up</h2>
+<p><strong>A1. Install QGIS.</strong> From the official QGIS website (qgis.org), download the <strong>Long Term Release (LTR)</strong> standalone installer for Windows. It includes the GRASS tools used in Parts B and C.</p>
+<p><strong>A2. Folders.</strong> Make <code>D:\GIS\chennai_flood\</code> with <code>raw</code>, <code>work</code> and <code>final</code> inside. Copy the kit's <code>data\raw\*</code> and the two CSV files into <code>raw</code>.</p>
+<p><strong>A3. Project.</strong> Open QGIS, <em>Project &gt; Save As</em> <code>chennai_flood.qgz</code>. Save often.</p>
+<p><strong>A4. Project CRS.</strong> Click the CRS button at the bottom right, search <code>32644</code>, pick <strong>WGS 84 / UTM zone 44N</strong>.</p>
+<p><strong>A5. Switch on the GRASS tools.</strong> <em>Plugins &gt; Manage and Install Plugins &gt; Installed</em>, tick <strong>GRASS GIS provider</strong> (in some versions it is called <em>GRASS Processing Provider</em>). Then open the Processing Toolbox (Ctrl+Alt+T) and search <code>r.watershed</code>: if it appears, you are ready.</p>
+<p><strong>A6. Two habits that save hours.</strong>
+- Name every output as the guide says. The Raster Calculator refers to layers by their name in the Layers panel plus the band, for example <code>"dem_ground@1"</code> is band 1 of the layer called <code>dem_ground</code>.
+- After every step, look at the new layer (zoom in, click a few cells with the <em>Identify</em> tool) and compare with the <strong>Check</strong> line. Most mistakes show up as a layer that is all one colour or all empty.</p>
+<p><strong>Time plan:</strong> Parts A–B one evening, C–F one evening, G–H one evening, I–J one evening.</p>
+<blockquote>
+<p><strong>Why UTM 44N?</strong> Satellite data comes in degrees, and a degree is not a fixed distance, so "250 m from the river" cannot be measured in degrees. UTM uses metres. Chennai (about 80°E) is in UTM zone 44 (78°E to 84°E).</p>
+</blockquote>
+<hr />
+<h2>Part B. Get the data and prepare it</h2>
+<h3>B1. The data</h3>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>What it is</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Copernicus DEM GLO-30</strong></td>
+<td>30 m elevation, from the European Space Agency</td>
+<td>4 tiles, about 110 MB in total (links below)</td>
+</tr>
+<tr>
+<td><strong>ESA WorldCover 2021</strong></td>
+<td>10 m land cover from Sentinel satellites</td>
+<td>streamed into QGIS (B3)</td>
+</tr>
+<tr>
+<td><strong>OpenStreetMap rivers, canals, tanks, roads</strong></td>
+<td>mapped by volunteers; delivered through Overture Maps</td>
+<td>in the kit: <code>overture_water_2026-12-16.gpkg</code> and <code>overture_roads_2026-12-16.gpkg</code></td>
+</tr>
+</tbody>
+</table>
+<p>Elevation tiles (paste each link into a browser; the name tells you the 1° square, e.g. <code>N12_00_E080_00</code> is 12°N to 13°N, 80°E to 81°E):</p>
+<ul>
+<li><code>https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N12_00_E079_00_DEM/Copernicus_DSM_COG_10_N12_00_E079_00_DEM.tif</code></li>
+<li><code>https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N12_00_E080_00_DEM/Copernicus_DSM_COG_10_N12_00_E080_00_DEM.tif</code></li>
+<li><code>https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N13_00_E079_00_DEM/Copernicus_DSM_COG_10_N13_00_E079_00_DEM.tif</code></li>
+<li><code>https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N13_00_E080_00_DEM/Copernicus_DSM_COG_10_N13_00_E080_00_DEM.tif</code></li>
+</ul>
+<blockquote>
+<p><strong>Two facts about this DEM you must know.</strong> (1) It is a <strong>surface</strong> model: in the city it includes building heights, so built-up areas look higher than the ground. B5 fixes most of that. (2) Its stated vertical accuracy is <strong>under 4 m</strong> (90% of points). In a city as flat as Chennai, that error is as big as many real height differences, which explains several results later.</p>
+</blockquote>
+<p><em>Optional:</em> to get fresh OpenStreetMap data yourself, install the <strong>QuickOSM</strong> plugin and query <code>waterway</code> = <code>river</code>, <code>canal</code>, <code>stream</code>, <code>natural</code> = <code>water</code>, and <code>highway</code> for the same area. It is the same source as the kit files, so results should be very close.</p>
+<p><strong>B2. Join the tiles.</strong> <em>Raster &gt; Miscellaneous &gt; Merge</em>, tick all four tiles, save <code>work\dem_merged.tif</code>.</p>
+<p><strong>B3. Stream the land cover.</strong> <em>Layer &gt; Add Layer &gt; Add Raster Layer</em>, source type <strong>Protocol: HTTP(S), cloud, etc.</strong>, URI:
+<code>https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E078_Map.tif</code>
+(the full tile is about 120 MB, but QGIS only downloads the part you use). The kit's <code>WorldCover_2021_Chennai_clip.tif</code> is the same data, already cut.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Class</th>
+<th>Value</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Trees</td>
+<td>50</td>
+<td>Built-up</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Shrubland</td>
+<td>60</td>
+<td>Bare / sparse</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Grassland</td>
+<td>80</td>
+<td>Permanent water</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Cropland</td>
+<td>90</td>
+<td>Herbaceous wetland (marsh)</td>
+</tr>
+</tbody>
+</table>
+<h3>B4. Two areas on one 30 m grid</h3>
+<p>Water that floods south Chennai comes from further west (Chembarambakkam lake, the upper Adyar). So rivers and catchments are worked out on a <strong>bigger "hydrology" box</strong>, and the map shows a <strong>smaller "map" box</strong> inside it.</p>
+<p>Run <em>Raster &gt; Projections &gt; Warp (Reproject)</em> four times:</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Input</th>
+<th>Resampling</th>
+<th>Extent (enter exactly, <code>[EPSG:32644]</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>work\hydro_dem.tif</code></td>
+<td><code>dem_merged</code></td>
+<td>Bilinear</td>
+<td><code>375150,426330,1409580,1459560</code></td>
+</tr>
+<tr>
+<td><code>work\hydro_lc.tif</code></td>
+<td>WorldCover</td>
+<td><strong>Mode</strong></td>
+<td><code>375150,426330,1409580,1459560</code></td>
+</tr>
+<tr>
+<td><code>work\dem.tif</code></td>
+<td><code>dem_merged</code></td>
+<td>Bilinear</td>
+<td><code>395820,424140,1420650,1448400</code></td>
+</tr>
+<tr>
+<td><code>work\lc.tif</code></td>
+<td>WorldCover</td>
+<td><strong>Mode</strong></td>
+<td><code>395820,424140,1420650,1448400</code></td>
+</tr>
+</tbody>
+</table>
+<p>For all four: target CRS EPSG:32644, output resolution 30. Check (<em>Properties &gt; Information</em>): the hydrology layers are <strong>1706 × 1666</strong> cells, the map layers <strong>944 × 925</strong>.</p>
+<blockquote>
+<p><strong>Why two resampling methods?</strong> Elevation is a smooth number, so averaging neighbours (bilinear) is right. Land cover is a category: you cannot average "trees" and "built-up", so <strong>Mode</strong> takes the most common 10 m class in each 30 m cell.</p>
+</blockquote>
+<p><strong>B5. Remove the sea.</strong> The sea is not land that floods, and if it stays in, it spoils two later steps (the building filter in B6 and the distance to tanks in C2). The kit has two land-only polygons: <code>data\processed\hydro_study_area.gpkg</code> (hydrology box) and <code>data\processed\study_area.gpkg</code> (map box). <em>Raster &gt; Extraction &gt; Clip Raster by Mask Layer</em>, four times:</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Mask</th>
+<th>Save</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hydro_dem</code></td>
+<td><code>hydro_study_area</code></td>
+<td><code>work\hydro_dem_land.tif</code></td>
+</tr>
+<tr>
+<td><code>hydro_lc</code></td>
+<td><code>hydro_study_area</code></td>
+<td><code>work\hydro_lc_land.tif</code></td>
+</tr>
+<tr>
+<td><code>dem</code></td>
+<td><code>study_area</code></td>
+<td><code>work\dem_land.tif</code></td>
+</tr>
+<tr>
+<td><code>lc</code></td>
+<td><code>study_area</code></td>
+<td><code>work\lc_land.tif</code></td>
+</tr>
+</tbody>
+</table>
+<p>In each: untick <strong>Match the extent of the clipped raster to the extent of the mask layer</strong>, tick <strong>Keep resolution of input raster</strong>, and set <strong>Assign a specified nodata value</strong> to <code>-9999</code> (DEM) or <code>0</code> (land cover). The grid sizes must stay 1706 × 1666 and 944 × 925.</p>
+<p><em>Want to make the polygon yourself?</em> Raster Calculator <code>"lc@1" = 80</code>, <em>Polygonize</em>, select the huge polygon touching the east edge (the Bay of Bengal), then <em>Difference</em>: map box minus that polygon.</p>
+<p><strong>Check:</strong> style <code>dem_land</code> with <em>Singleband pseudocolor</em>, min 0, max 40. You should see a low (blue) strip from Velachery south to the Pallikaranai marsh, the Adyar valley, and higher ground in the west and around St. Thomas Mount. The sea is empty.</p>
+<p><strong>B6. Strip building heights (ground estimate).</strong> Processing Toolbox:</p>
+<ol>
+<li><strong>r.neighbors</strong> on <code>hydro_dem_land</code>: method <strong>minimum</strong>, neighbourhood size <strong>5</strong>. Save <code>work\hydro_min.tif</code>.</li>
+<li><strong>r.neighbors</strong> on <code>hydro_min</code>: method <strong>average</strong>, size <strong>5</strong>. Save <code>work\hydro_ground.tif</code>.</li>
+<li>Raster Calculator: use the ground value only where the land is built-up, and never go above the original DEM:</li>
+</ol>
+<pre><code>(&quot;hydro_lc_land@1&quot; = 50) * ( (&quot;hydro_ground@1&quot; &lt; &quot;hydro_dem_land@1&quot;) * &quot;hydro_ground@1&quot; + (&quot;hydro_ground@1&quot; &gt;= &quot;hydro_dem_land@1&quot;) * &quot;hydro_dem_land@1&quot; ) + (&quot;hydro_lc_land@1&quot; != 50) * &quot;hydro_dem_land@1&quot;
+</code></pre>
+<p>Save <code>work\hydro_dem_ground.tif</code>.
+4. Cut it to the map: <em>Clip Raster by Mask Layer</em> with <code>study_area</code> (same settings as B5). Save <code>work\dem_ground.tif</code>.</p>
+<blockquote>
+<p><strong>What this does:</strong> a building is a narrow bump. Taking the lowest value within 150 m removes the bump, and averaging smooths the result. Doing it only on built-up land keeps real hills (St. Thomas Mount, Pallavaram hills) at their true height. In Round 2 of the review the first version shaved the hills too, and in Round 6 we found the sea must be removed first, or beach-side houses take the sea's height.</p>
+</blockquote>
+<p><strong>Check:</strong> click a few cells in <code>dem_ground</code> with <em>Identify</em>. Half the map should be below about 16 m and a tenth below about 4 m; the highest cells (Pallavaram hills) are around 170 m.</p>
+<h2>Part C. Make the factor layers</h2>
+<h3>C1. Rivers and canals raster</h3>
+<ol>
+<li>Load <code>overture_water_2026-12-16.gpkg</code>. Open its attribute table.</li>
+<li><em>Select by Expression</em>: <code>"class" IN ('river','canal','stream') OR "subtype" = 'river'</code>. These are the main channels; storm drains and ditches are left out.</li>
+<li><em>Raster &gt; Conversion &gt; Rasterize</em>: input the selected lines (<strong>Selected features only</strong> ticked), fixed burn value <strong>1</strong>, output units <strong>Georeferenced units</strong>, width and height <strong>30</strong>, extent <code>375150,426330,1409580,1459560</code>, tick <strong>Burn all touched pixels</strong>, <strong>Pre-initialize</strong> with 0. Save <code>work\hydro_rivers.tif</code>.</li>
+</ol>
+<h3>C2. Lakes, tanks and marsh raster (2 ha and bigger)</h3>
+<ol>
+<li>In the water layer, <em>Select by Expression</em>: <code>"subtype" IN ('lake','reservoir','pond') AND geometry_type($geometry) = 'Polygon'</code>. <em>Export &gt; Save Selected Features As</em> <code>work\tanks.gpkg</code> in EPSG:32644.</li>
+<li>WorldCover water and marsh (sea already removed in B5): Raster Calculator <code>("hydro_lc_land@1" = 80) OR ("hydro_lc_land@1" = 90)</code>, then <em>Raster &gt; Conversion &gt; Polygonize</em>, then <em>Extract by expression</em> <code>"DN" = 1</code>. Save <code>work\wc_water.gpkg</code>.</li>
+<li>Join them and measure each joined patch: <em>Merge Vector Layers</em> (<code>tanks</code> + <code>wc_water</code>), then <em>Dissolve</em> (no field), then <em>Multipart to singleparts</em>, then <em>Extract by expression</em> <code>$area &gt;= 20000</code> (20,000 m² = 2 ha). Save <code>work\water_2ha.gpkg</code>.</li>
+<li><strong>Rasterize</strong> <code>water_2ha</code> as in C1 (burn 1, 30 m, hydrology extent, pre-initialize 0, do <strong>not</strong> tick all touched). Save <code>work\hydro_water.tif</code>.</li>
+</ol>
+<blockquote>
+<p><strong>Why 2 ha, and why join first?</strong> Round 2 of the review found that 787 tiny ponds each drew a "High" ring around themselves, although together they hold only 2% of the water area. A 0.5 ha pond does not flood a neighbourhood; a 300 ha tank can. Joining before measuring means a small pond that is really part of a bigger tank is kept (Round 6 fix).</p>
+</blockquote>
+<p><strong>Check:</strong> about 440 separate water bodies remain, from Chembarambakkam lake in the west to the Pallikaranai marsh. There should be no water along the coast except the Adyar mouth.</p>
+<h3>C3. Upstream catchment (for the bridge and culvert check in Part I)</h3>
+<ol>
+<li>Burn the known water into the ground DEM so flow follows real channels. Raster Calculator:</li>
+</ol>
+<pre><code>&quot;hydro_dem_ground@1&quot; - 5 * ( (&quot;hydro_rivers@1&quot; + &quot;hydro_water@1&quot;) &gt; 0 )
+</code></pre>
+<p>Save <code>work\hydro_burned.tif</code>.
+2. <strong>r.watershed</strong>: elevation <code>hydro_burned</code>, minimum size of exterior watershed basin <code>1111</code>, tick <strong>Enable Single Flow Direction (D8) flow</strong>. Keep only the output <strong>Number of cells that drain through each cell</strong>, save <code>work\hydro_accum.tif</code>.</p>
+<blockquote>
+<p><strong>Flow accumulation in plain words:</strong> each cell sends its water to its lowest neighbour. Counting how many cells drain through a cell gives its upstream catchment: cells × 900 m² = catchment area. A bridge with 600 km² upstream must carry far more water than a culvert with 2 km².</p>
+</blockquote>
+<h3>C4. Distances</h3>
+<p><em>Raster &gt; Analysis &gt; Proximity (Raster Distance)</em>, twice, on the hydrology rasters (so that a river just outside the map still counts):</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Target pixel values</th>
+<th>Distance units</th>
+<th>Save</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hydro_rivers</code></td>
+<td>1</td>
+<td>Georeferenced coordinates</td>
+<td><code>work\hydro_dist_rivers.tif</code></td>
+</tr>
+<tr>
+<td><code>hydro_water</code></td>
+<td>1</td>
+<td>Georeferenced coordinates</td>
+<td><code>work\hydro_dist_water.tif</code></td>
+</tr>
+</tbody>
+</table>
+<p>Clip both, and <code>hydro_accum</code>, with <code>study_area</code> (same settings as B5). Save <code>work\dist_rivers.tif</code>, <code>work\dist_water.tif</code>, <code>work\accum.tif</code>.</p>
+<p><strong>Check:</strong> median distance to rivers and canals about 960 m (furthest about 5 km); median distance to lakes and tanks about 720 m (furthest about 4 km); the biggest catchment in <code>accum</code> is about 660 km² (Adyar at Kotturpuram), that is about 735,000 cells.</p>
+<h3>C5. Slope</h3>
+<p><em>Raster &gt; Analysis &gt; Slope</em> on <code>dem_ground</code>, Z factor 1. Save <code>work\slope.tif</code>.</p>
+<p><strong>Check:</strong> half the land is under 1°; steep values (up to about 50°) appear only on the hills and quarry edges.</p>
+<hr />
+<h2>Part D. Decide the weights with AHP</h2>
+<p>AHP (Analytic Hierarchy Process) turns "A matters more than B" into weights. Compare factors two at a time on Saaty's scale (1 = equal, 2 = slightly more, 3 = moderately more, 4 = moderately to strongly more, 5 = strongly more). Fill the top half; the bottom half is the reciprocal.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Elevation</th>
+<th>Dist. rivers</th>
+<th>Dist. tanks</th>
+<th>Land cover</th>
+<th>Slope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Elevation</strong></td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>Dist. rivers</strong></td>
+<td>1/2</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Dist. tanks</strong></td>
+<td>1/2</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Land cover</strong></td>
+<td>1/3</td>
+<td>1/2</td>
+<td>1/2</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Slope</strong></td>
+<td>1/5</td>
+<td>1/4</td>
+<td>1/4</td>
+<td>1/2</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>The reasoning behind each judgement: south Chennai floods where the ground is low, next to rivers and canals that overflow, and next to tanks that overflow or breach (rivers and tanks are judged equal). Land cover changes how fast water runs off. Slope matters least, because in this flat city most "slope" is DEM error.</p>
+<p>In Excel:</p>
+<ol>
+<li>Type the table into B2:F6 (fractions as <code>=1/3</code>).</li>
+<li>Column totals in row 7: <code>=SUM(B2:B6)</code>, copied across.</li>
+<li>Normalised table: each cell divided by its column total, e.g. <code>=B2/B$7</code>.</li>
+<li>Weight = average of each row of the normalised table: <strong>0.380, 0.221, 0.221, 0.117, 0.061</strong>.</li>
+<li>Consistency: for each row, <code>=SUMPRODUCT(B2:F2, weights)</code> divided by that row's weight; the average is λmax ≈ <strong>5.026</strong>. CI = (λmax − 5) / 4 = <strong>0.006</strong>; CR = CI / 1.12 = <strong>0.006</strong>. Under 0.10 means the judgements do not contradict each other.</li>
+</ol>
+<p>Rounded weights: <strong>0.38, 0.22, 0.22, 0.12, 0.06</strong> (sum 1.00). Reference: <code>outputs\ahp_weights.csv</code>.</p>
+<hr />
+<h2>Part E. Score each factor from 1 to 5</h2>
+<p>Processing Toolbox &gt; <strong>Reclassify by table</strong>, once per factor. In <em>Advanced parameters</em>: <strong>Range boundaries</strong> <code>min &lt;= value &lt; max</code>, <strong>Output no data value</strong> <code>0</code>, <strong>Output data type</strong> <code>Byte</code>.</p>
+<p><strong>Ground elevation</strong> (<code>dem_ground</code>, metres): save <code>work\score_elevation.tif</code></p>
+<table>
+<thead>
+<tr>
+<th>Min</th>
+<th>Max</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-1000</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>10</td>
+<td>4</td>
+</tr>
+<tr>
+<td>10</td>
+<td>15</td>
+<td>3</td>
+</tr>
+<tr>
+<td>15</td>
+<td>25</td>
+<td>2</td>
+</tr>
+<tr>
+<td>25</td>
+<td>10000</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Distance to rivers and canals</strong> (<code>dist_rivers</code>): save <code>work\score_dist_rivers.tif</code></p>
+<table>
+<thead>
+<tr>
+<th>Min</th>
+<th>Max</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>250</td>
+<td>5</td>
+</tr>
+<tr>
+<td>250</td>
+<td>750</td>
+<td>4</td>
+</tr>
+<tr>
+<td>750</td>
+<td>1500</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1500</td>
+<td>3000</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3000</td>
+<td>100000</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Distance to lakes and tanks</strong> (<code>dist_water</code>): save <code>work\score_dist_water.tif</code></p>
+<table>
+<thead>
+<tr>
+<th>Min</th>
+<th>Max</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>100</td>
+<td>5</td>
+</tr>
+<tr>
+<td>100</td>
+<td>300</td>
+<td>4</td>
+</tr>
+<tr>
+<td>300</td>
+<td>600</td>
+<td>3</td>
+</tr>
+<tr>
+<td>600</td>
+<td>1200</td>
+<td>2</td>
+</tr>
+<tr>
+<td>1200</td>
+<td>100000</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Land cover</strong> (<code>lc_land</code>): save <code>work\score_landcover.tif</code></p>
+<table>
+<thead>
+<tr>
+<th>Min</th>
+<th>Max</th>
+<th>Score</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>11</td>
+<td>1</td>
+<td>Trees soak up water</td>
+</tr>
+<tr>
+<td>20</td>
+<td>21</td>
+<td>2</td>
+<td>Shrubs</td>
+</tr>
+<tr>
+<td>30</td>
+<td>31</td>
+<td>2</td>
+<td>Grass</td>
+</tr>
+<tr>
+<td>40</td>
+<td>41</td>
+<td>3</td>
+<td>Cropland (paddy holds water)</td>
+</tr>
+<tr>
+<td>50</td>
+<td>51</td>
+<td>4</td>
+<td>Built-up (water runs straight off)</td>
+</tr>
+<tr>
+<td>60</td>
+<td>61</td>
+<td>3</td>
+<td>Bare ground</td>
+</tr>
+<tr>
+<td>80</td>
+<td>81</td>
+<td>5</td>
+<td>Water</td>
+</tr>
+<tr>
+<td>90</td>
+<td>91</td>
+<td>5</td>
+<td>Marsh</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Slope</strong> (<code>slope</code>, degrees): save <code>work\score_slope.tif</code></p>
+<table>
+<thead>
+<tr>
+<th>Min</th>
+<th>Max</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>8</td>
+<td>2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>90</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>How the limits were set:</strong> from how the values spread in this area (for example, half the land is below about 16 m and a tenth is below about 4 m), and so that each class is a distance an engineer can picture.</p>
+</blockquote>
+<hr />
+<h2>Part F. Combine and classify</h2>
+<p><strong>F1. Weighted overlay.</strong> Raster Calculator:</p>
+<pre><code>0.38*&quot;score_elevation@1&quot; + 0.22*&quot;score_dist_rivers@1&quot; + 0.22*&quot;score_dist_water@1&quot; + 0.12*&quot;score_landcover@1&quot; + 0.06*&quot;score_slope@1&quot;
+</code></pre>
+<p>Save <code>final\flood_score.tif</code>.</p>
+<p><strong>Check:</strong> values run from 1.0 to 5.0; half the land scores below about 2.8.</p>
+<p><strong>F2. Five classes.</strong> Reclassify by table (same settings as Part E):</p>
+<table>
+<thead>
+<tr>
+<th>Min</th>
+<th>Max</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1.8</td>
+<td>1 Very low</td>
+</tr>
+<tr>
+<td>1.8</td>
+<td>2.6</td>
+<td>2 Low</td>
+</tr>
+<tr>
+<td>2.6</td>
+<td>3.4</td>
+<td>3 Moderate</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>4.2</td>
+<td>4 High</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td>6</td>
+<td>5 Very high</td>
+</tr>
+</tbody>
+</table>
+<p>Save <code>final\flood_class.tif</code>.</p>
+<p><strong>F3. Style.</strong> <em>Properties &gt; Symbology &gt; Style &gt; Load Style</em>: the kit's <code>qgis\flood_class_style.qml</code>. Put the clipped <code>hydro_water</code> on top (value 1 blue, value 0 transparent) and the rivers layer as thin blue lines.</p>
+<p><strong>F4. Area of each class.</strong> Lakes, tanks and marsh are water anyway, so leave them out: Raster Calculator <code>"flood_class@1" * ("lc_land@1" != 80) * ("lc_land@1" != 90)</code>, then <strong>Raster layer unique values report</strong>. Reference (land only):</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>km²</th>
+<th>% of land</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Very low</td>
+<td>34.8</td>
+<td>5.3</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>222.1</td>
+<td>33.6</td>
+</tr>
+<tr>
+<td>Moderate</td>
+<td>274.2</td>
+<td>41.5</td>
+</tr>
+<tr>
+<td>High</td>
+<td>104.5</td>
+<td>15.8</td>
+</tr>
+<tr>
+<td>Very high</td>
+<td>25.4</td>
+<td>3.8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What each class means on the ground</strong> (<code>outputs\class_profile.csv</code>, medians over land in each class). Use this when someone asks "what does High mean?":</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Ground level</th>
+<th>Distance to river/canal</th>
+<th>Distance to lake/tank</th>
+<th>Built-up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Very low</td>
+<td>32.5 m</td>
+<td>2,666 m</td>
+<td>902 m</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>20.7 m</td>
+<td>1,398 m</td>
+<td>870 m</td>
+<td>35%</td>
+</tr>
+<tr>
+<td>Moderate</td>
+<td>14.1 m</td>
+<td>844 m</td>
+<td>785 m</td>
+<td>60%</td>
+</tr>
+<tr>
+<td>High</td>
+<td>5.5 m</td>
+<td>531 m</td>
+<td>570 m</td>
+<td>66%</td>
+</tr>
+<tr>
+<td>Very high</td>
+<td>2.4 m</td>
+<td>189 m</td>
+<td>161 m</td>
+<td>57%</td>
+</tr>
+</tbody>
+</table>
+<p>So "Very high" typically means land about 2 m above sea level, within about 200 m of a river and a tank. Make this table yourself with <strong>Zonal statistics</strong> (median) of <code>dem_ground</code>, <code>dist_rivers</code> and <code>dist_water</code> over the polygonized classes.</p>
+<p>Built-up land in High or Very high: Raster Calculator <code>"flood_class@1" * ("lc_land@1" = 50)</code>, unique values report, add classes 4 and 5. Reference: <strong>83 km² of 328 km² (25%)</strong>.</p>
+<hr />
+<h2>Part G. Make the map layout</h2>
+<ol>
+<li><em>Project &gt; New Print Layout</em>, name it <code>Flood map</code>.</li>
+<li><em>Add Item &gt; Add Map</em> over most of the page.</li>
+<li>Title label: "Flood susceptibility, south Chennai".</li>
+<li><em>Add Legend</em> (untick <em>Auto update</em>, keep only the class map, water and rivers).</li>
+<li><em>Add Scale Bar</em> in kilometres, <em>Add North Arrow</em>.</li>
+<li>Credits label: "Data: Copernicus DEM GLO-30; ESA WorldCover 2021; © OpenStreetMap contributors (via Overture Maps). Screening model, not an official flood map. Map: S K Adhavan."</li>
+<li><em>Layout &gt; Export as Image</em> (300 dpi) and <em>Export as PDF</em>.</li>
+</ol>
+<p>Compare with the reference:</p>
+<p><img alt="Reference map" src="outputs/flood_susceptibility_map.png" /></p>
+<hr />
+<h2>Part H. Test the map against real floods</h2>
+<p>This is what turns a coloured map into an engineering result.</p>
+<p><strong>H1. Load the flood reports.</strong> <em>Layer &gt; Add Delimited Text Layer</em>, <code>flood_reports.csv</code> (X <code>lon</code>, Y <code>lat</code>, CRS EPSG:4326). The 11 places were named as flooded in 2015 or December 2023 by Wikipedia, Deccan Herald, Citizen Matters or Business Standard; the sources are in the file.</p>
+<p><strong>H2. Check circles.</strong> A locality is an area, not a point. <em>Vector &gt; Geoprocessing &gt; Buffer</em>, distance <strong>750</strong> m (the layer must be in EPSG:32644 first: <em>Reproject Layer</em>). Save <code>work\report_circles.gpkg</code>.</p>
+<p><strong>H3. Count classes inside each circle.</strong> Processing Toolbox &gt; <strong>Zonal histogram</strong>: raster = the land-only class raster from F4, vector = <code>report_circles</code>. It adds columns <code>HISTO_1</code> to <code>HISTO_5</code>. Field Calculator, new field <code>pct_hvh</code>:</p>
+<pre><code>100 * (&quot;HISTO_4&quot; + &quot;HISTO_5&quot;) / (&quot;HISTO_1&quot; + &quot;HISTO_2&quot; + &quot;HISTO_3&quot; + &quot;HISTO_4&quot; + &quot;HISTO_5&quot;)
+</code></pre>
+<p><strong>H4. Compare with all land.</strong> From F4, 19.6% of all land is High or Very high. Add up the five HISTO columns over all circles and work out the same percentage. Reference: <strong>40.5%</strong>. The ratio 40.5 / 19.6 = <strong>2.06</strong> is called the <strong>lift</strong>: flooded places are about twice as likely to be marked risky.</p>
+<p>Reference per place (<code>outputs\validation_localities.csv</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Place</th>
+<th>% High/VH in circle</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Velachery, Taramani, Perungudi, Saidapet, Pallikaranai</td>
+<td>68 to 97</td>
+<td>Caught</td>
+</tr>
+<tr>
+<td>Madipakkam</td>
+<td>25</td>
+<td>Partly</td>
+</tr>
+<tr>
+<td>Mudichur, Perungalathur, Anakaputhur, Tambaram, Chennai Airport</td>
+<td>0 to 4</td>
+<td><strong>Missed</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>H5. Understand the misses.</strong> All five misses are western suburbs at 15 to 40 m. They flooded when the Adyar and its tanks overflowed during extreme rain (in 2015 the reports describe floodwater up to several metres deep there). A terrain-only map scores them low because they are not low ground. Seeing that needs a <strong>hydraulic model</strong> (river flows, tank releases, channel capacity), for example HEC-RAS. This is the honest limit of the method, and a very good interview answer.</p>
+<p><strong>H6. AUC (from the Python script).</strong> AUC asks: pick a cell near a reported flood and a random land cell; how often does the first have the higher score? 0.5 is guessing, 1.0 is perfect; 0.6 to 0.7 is modest, above 0.7 good. Reference: <strong>0.66</strong> for all land and <strong>0.63</strong> comparing only built-up land with built-up land (fairer, because flood reports only come from where people live). It hardly changes with 500 m or 1,000 m circles. The QGIS steps above give you the lift; the script <code>05_validate.py</code> gives the AUC (Part K).</p>
+<blockquote>
+<p><strong>Two more honest findings from the test.</strong> (1) <strong>HAND</strong> (height above nearest drainage), a popular flood factor, did worse than plain elevation here (AUC under 0.5), because the DEM's 4 m error swamps the small height differences of a flat city. (2) <strong>Equal weights</strong> (0.2 each) score about the same as the AHP weights (AUC 0.67 to 0.70). With only 11 test places you cannot show the AHP weights are better. Both findings are in <code>CRITIQUE_LOG.md</code>.</p>
+</blockquote>
+<hr />
+<h2>Part I. Use it like a civil engineer</h2>
+<h3>I1. Roads in risky land</h3>
+<ol>
+<li>Load <code>overture_roads_2026-12-16.gpkg</code>, reproject to EPSG:32644, and clip to <code>study_area</code>.</li>
+<li>Make class polygons: <em>Polygonize</em> <code>flood_class</code>, then <em>Fix geometries</em>.</li>
+<li><em>Vector &gt; Geoprocessing &gt; Intersection</em>: roads × class polygons. Field Calculator: new field <code>km</code> = <code>$length / 1000</code>.</li>
+<li>Processing Toolbox &gt; <strong>Statistics by categories</strong>: sum of <code>km</code>, categories <code>class</code> and <code>DN</code>.</li>
+</ol>
+<p>Reference (<code>outputs\road_exposure.csv</code>): <strong>194 km of major road</strong> (motorway, trunk, primary) and <strong>266 km of district road</strong> run through High or Very high land, about a quarter of each. Divided roads count once per direction.</p>
+<blockquote>
+<p><strong>Leave out bridges and flyovers.</strong> An elevated deck does not flood, even when the land under it does. Overture marks them (<code>bridge_parts</code> field in the roads file: <code>all</code>, or the part of the segment as fractions). The reference leaves out 171 km of bridge and flyover deck; counting them would have overstated major-road exposure by about a third (Round 7 fix). In QGIS, the quick version is to delete segments whose <code>bridge_parts</code> is <code>all</code> before step 3.</p>
+</blockquote>
+<h3>I2. Bridges and culverts to check</h3>
+<p>Every place a main road crosses a river or canal is a bridge or culvert that must pass flood water.</p>
+<ol>
+<li>Select major and district roads: <code>"class" IN ('motorway','trunk','primary','secondary','tertiary')</code>.</li>
+<li><em>Vector &gt; Analysis Tools &gt; Line Intersections</em>: selected roads × the rivers selection from C1. Save <code>work\crossings.gpkg</code>.</li>
+<li><strong>Clean it.</strong> Zoom along the Cooum in the north: the elevated Chennai Port-Maduravoyal Expressway runs along the river and "crosses" it dozens of times. Those are not crossings. Delete points where the road runs along the river rather than across it, and keep one point per bridge (divided roads give two). The reference script does this automatically (crossing angle at least 30°, points within 150 m merged) and goes from 270 raw intersections to <strong>116</strong>.</li>
+<li><strong>Sample raster values</strong>: input <code>crossings</code>, raster <code>accum</code>, and set <strong>Output column prefix</strong> to <code>accum_</code> (the default is <code>SAMPLE_</code>). The new field is <code>accum_1</code>. Field Calculator, new decimal field <code>catchment_km2</code> = <code>abs("accum_1") * 900 / 1000000</code>. Sample <code>flood_class</code> the same way with prefix <code>class_</code>.</li>
+<li>Priority: <strong>A</strong> = on a river or stream, catchment 10 km² or more, <strong>and</strong> High/Very high land; <strong>B</strong> = High/Very high land; <strong>C</strong> = the rest.</li>
+</ol>
+<blockquote>
+<p><strong>Canals are different.</strong> Buckingham Canal and similar canals are flat, tidal and joined to several outfalls, so a flow-accumulation "catchment" there means nothing. Canal crossings are ranked by flood class only (at most B) and need the drainage department's records (Round 7 fix).</p>
+<p><strong>Why catchment?</strong> The rational method (Q = C·i·A) says the design flood a culvert must carry grows with its catchment area A. A big catchment in flood-prone land is where a blocked or undersized opening does the most damage.</p>
+</blockquote>
+<p>Reference (<code>outputs\road_river_crossings.csv</code>): <strong>36 priority A crossings</strong>, led by the Adyar bridges at Kotturpuram, Anna Salai (Grand Southern Trunk Road) and Jafferkhanpet, each with over 600 km² upstream within the hydrology box. Two cautions: catchments of the biggest rivers are cut off at the edge of the hydrology box, so read them as "at least"; and below controlled tanks such as Chembarambakkam, releases (not rain alone) set the flow, so the natural catchment overstates the peak in normal years and understates it when the tank must release fast.</p>
+<p><strong>What an engineer does next with a priority A crossing:</strong> (1) inspect it for silt, debris and encroachment in the waterway, which is the most common cause of road flooding at bridges and culverts; (2) get the drawings or measure the waterway opening; (3) estimate the design flood with the rational method or a unit hydrograph, using rainfall intensity–duration–frequency data for Chennai from IMD and the time of concentration of the catchment; (4) compare the design flood with what the opening can pass, and list the crossings that fall short.</p>
+<p><img alt="Civil engineering map" src="outputs/civil_engineering_map.png" /></p>
+<h3>I3. Screen a building site</h3>
+<p>Load <code>candidate_sites.csv</code> (they are locality centres used only as examples), reproject to EPSG:32644, and run <strong>Sample raster values</strong> four times (<code>flood_class</code>, <code>dem_ground</code>, <code>dist_rivers</code>, <code>dist_water</code>), giving each a clear prefix such as <code>class_</code>, <code>ground_</code>. Then apply this screening rule:</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Screening action (a suggestion for early planning, not a building-rule requirement)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Very high</td>
+<td>Avoid for new building if any alternative exists. Otherwise: site flood study, plinth above the highest recorded flood level, no basement, storm water detention.</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Build only after a site flood study: check 2015 and 2023 water levels with neighbours and the local body, raise the plinth, no basement, on-site drainage.</td>
+</tr>
+<tr>
+<td>Moderate</td>
+<td>Normal design plus a check of local flood history and road level; drain the site to the nearest storm drain.</td>
+</tr>
+<tr>
+<td>Low / Very low</td>
+<td>Normal practice; design site drainage.</td>
+</tr>
+</tbody>
+</table>
+<p>Reference (<code>outputs\site_screening.csv</code>): near Pallikaranai Marsh = High; Madipakkam = Moderate; St. Thomas Mount = Low.</p>
+<blockquote>
+<p><strong>Never design from DEM heights.</strong> The heights in this kit are satellite values (Copernicus DEM, EGM2008 geoid, error under 4 m). Plinth, road and drain levels must come from a site survey (total station or DGPS) tied to a Survey of India benchmark, and the "highest recorded flood level" from local records and neighbours, not from this map (Round 7 fix).</p>
+</blockquote>
+<hr />
+<h2>Part J. Explaining it in an interview</h2>
+<p><strong>One-line summary:</strong> "I built a flood susceptibility map of 661 km² of south Chennai in QGIS from free satellite and OpenStreetMap data, tested it against 11 places reported flooded in 2015 and 2023, and used it to rank 116 road-river crossings for inspection."</p>
+<p>Questions to be ready for:</p>
+<ul>
+<li><strong>How do you know it works?</strong> Flooded places are twice as likely to be marked High or Very high (lift 2.06); AUC 0.66, which is a modest result (above 0.7 would be good). It catches the Velachery-Pallikaranai basin and the Adyar banks, and misses the western suburbs that flood from river and tank overflow.</li>
+<li><strong>Why not HAND?</strong> I tested it; it did worse than elevation here because the DEM error (under 4 m) is bigger than most HAND differences in a flat city.</li>
+<li><strong>Why AHP if equal weights did as well?</strong> AHP makes the judgement explicit and checkable (CR 0.006). With 11 test points I cannot prove the weights are better than equal weights, and I say so.</li>
+<li><strong>Why remove building heights?</strong> The DEM is a surface model; buildings make built-up land look higher and safer than it is.</li>
+<li><strong>Why leave out ponds under 2 ha?</strong> They created artificial high-risk rings; small ponds do not flood neighbourhoods.</li>
+<li><strong>Why no rainfall layer?</strong> Across 30 km the rainfall map hardly changes (Chennai averages about 1,400 mm a year, mostly in the north-east monsoon). For a district or state map you would add it, for example from IMD gridded data.</li>
+<li><strong>What are the limits?</strong> Screening only: no depths, no return periods, no storm drain or culvert capacities, no tide or storm surge (high tide backs up the Adyar mouth, Buckingham Canal and Okkiyam Maduvu so drains near the coast cannot empty), no tank releases, 2021 land cover, a 4 m DEM error, reporting bias in the test data.</li>
+<li><strong>How would you improve it?</strong> A bare-earth DEM (for example FABDEM or a city LiDAR survey), the actual 2015 or 2023 flood extent from Sentinel-1 radar for a proper test, and a hydraulic model of the Adyar for the western suburbs.</li>
+<li><strong>How is it useful on a project?</strong> Land screening before purchase, plinth and road levels, storm water design, a priority list of bridges and culverts, and the flood line of a project risk register.</li>
+</ul>
+<hr />
+<h2>Part K. The Python version (optional)</h2>
+<p><code>scripts\</code> runs the whole method, with each script naming the guide part it matches:</p>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00_download_data.py</code></td>
+<td>Downloads every input (not needed: the kit has them)</td>
+</tr>
+<tr>
+<td><code>01_prepare_inputs.py</code></td>
+<td>Part B</td>
+</tr>
+<tr>
+<td><code>02_terrain_and_water.py</code></td>
+<td>Part C (and the HAND test)</td>
+</tr>
+<tr>
+<td><code>03_ahp_weights.py</code></td>
+<td>Part D</td>
+</tr>
+<tr>
+<td><code>04_reclassify_and_overlay.py</code></td>
+<td>Parts E and F</td>
+</tr>
+<tr>
+<td><code>05_validate.py</code></td>
+<td>Part H, including AUC and the stability checks</td>
+</tr>
+<tr>
+<td><code>06_civil_checks.py</code></td>
+<td>Part I</td>
+</tr>
+<tr>
+<td><code>07_make_maps.py</code></td>
+<td>Part G</td>
+</tr>
+</tbody>
+</table>
+<p>On a laptop with Python 3:</p>
+<pre><code>pip install -r scripts/requirements.txt
+sh scripts/run_all.sh
+</code></pre>
+<p>On Windows without <code>sh</code>, run the <code>python scripts\0X_....py</code> lines from <code>run_all.sh</code> one by one. It takes a few minutes. Try changing a weight in <code>03_ahp_weights.py</code> or a limit in <code>04_reclassify_and_overlay.py</code>, rerun, and watch the validation numbers in <code>outputs\validation_summary.csv</code> move.</p>
+<h2>Part L. How close is close enough, and when something goes wrong</h2>
+<p><strong>Your numbers versus the reference.</strong> QGIS's GRASS and GDAL tools do a few things slightly differently from the Python reference (mainly flow accumulation and polygon edges), so expect small differences:</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Reference</th>
+<th>Fine if yours is within</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class areas (% of land)</td>
+<td>see F4</td>
+<td>±3 percentage points each</td>
+</tr>
+<tr>
+<td>Built-up land in High + Very high</td>
+<td>25%</td>
+<td>22% to 28%</td>
+</tr>
+<tr>
+<td>Lift in H4</td>
+<td>2.06</td>
+<td>1.7 to 2.4</td>
+</tr>
+<tr>
+<td>Road-river crossings after cleaning</td>
+<td>116</td>
+<td>±15</td>
+</tr>
+<tr>
+<td>Top crossings</td>
+<td>Adyar bridges</td>
+<td>the same Adyar bridges near the top</td>
+</tr>
+<tr>
+<td>Priority A crossings</td>
+<td>36</td>
+<td>±8</td>
+</tr>
+</tbody>
+</table>
+<p>Outside these ranges, something went wrong. The usual causes:</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Likely cause and fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>r.watershed or r.neighbors not in the toolbox</td>
+<td>GRASS provider not enabled (A5).</td>
+</tr>
+<tr>
+<td>A raster is all one value or empty</td>
+<td>Wrong extent or CRS in Warp (B4): check the extent text ends with <code>[EPSG:32644]</code>, and the grid size.</td>
+</tr>
+<tr>
+<td>Raster Calculator says "invalid expression"</td>
+<td>A layer name or quote is wrong. Double-click layers in the calculator's list instead of typing names.</td>
+</tr>
+<tr>
+<td>The whole coast comes out Very high</td>
+<td>The sea is still in: redo B5 and use the <code>_land</code> layers in B6 and C2.</td>
+</tr>
+<tr>
+<td>Every pond has a red ring</td>
+<td>The 2 ha filter in C2 was skipped.</td>
+</tr>
+<tr>
+<td>Proximity output is all zeros</td>
+<td>The target pixel value is not <code>1</code>, or the input raster was not pre-initialised with 0 (C1, C2).</td>
+</tr>
+<tr>
+<td>Zonal histogram has no HISTO_4 / HISTO_5 columns</td>
+<td>No cell of that class falls inside the circles; that is a result, not an error.</td>
+</tr>
+<tr>
+<td>"Field not found" in the Field Calculator</td>
+<td>Check the real field name in the attribute table (for example <code>SAMPLE_1</code> if you did not set a prefix).</td>
+</tr>
+<tr>
+<td>Your map looks right but your numbers are far off</td>
+<td>You may have counted lakes and tanks as land: use the land-only raster from F4.</td>
+</tr>
+</tbody>
+</table>
+<h2>Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEM</td>
+<td>Digital Elevation Model: a grid of ground heights.</td>
+</tr>
+<tr>
+<td>Surface model vs ground</td>
+<td>A surface model includes buildings and trees; a ground (bare-earth) model does not.</td>
+</tr>
+<tr>
+<td>CRS, EPSG:32644</td>
+<td>Coordinate Reference System; 32644 is WGS 84 / UTM zone 44N, in metres.</td>
+</tr>
+<tr>
+<td>Raster</td>
+<td>Data stored as a grid of cells (here 30 m × 30 m).</td>
+</tr>
+<tr>
+<td>Resampling</td>
+<td>How cell values are worked out when a grid changes: bilinear for numbers, mode for categories.</td>
+</tr>
+<tr>
+<td>Reclassify</td>
+<td>Turn ranges of values into scores (here 1 to 5).</td>
+</tr>
+<tr>
+<td>Weighted overlay</td>
+<td>Add several score maps, each multiplied by its weight.</td>
+</tr>
+<tr>
+<td>AHP, CR</td>
+<td>Analytic Hierarchy Process: weights from pairwise judgements; CR (consistency ratio) under 0.10 means the judgements agree with each other.</td>
+</tr>
+<tr>
+<td>Flow accumulation, catchment</td>
+<td>How many cells drain through a cell; × 900 m² gives the upstream catchment area.</td>
+</tr>
+<tr>
+<td>HAND</td>
+<td>Height Above Nearest Drainage: tested here and left out (Part H).</td>
+</tr>
+<tr>
+<td>Lift</td>
+<td>Share of flood-report land rated risky ÷ share of all land rated risky.</td>
+</tr>
+<tr>
+<td>AUC</td>
+<td>Chance that a flooded-place cell scores higher than a random land cell; 0.5 = guessing, 1 = perfect.</td>
+</tr>
+<tr>
+<td>Rational method</td>
+<td>Q = C·i·A: peak runoff grows with runoff coefficient C, rain intensity i and catchment area A.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Data credits</h2>
+<ul>
+<li>Copernicus DEM GLO-30: © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA.</li>
+<li>ESA WorldCover 2021 v200: © ESA WorldCover project 2021 / contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium (CC BY 4.0).</li>
+<li>Rivers, canals, tanks and roads: © OpenStreetMap contributors (ODbL), delivered through Overture Maps release 2026-12-16.</li>
+<li>Flood reports and place coordinates: Wikipedia, Deccan Herald, Citizen Matters, Business Standard (see <code>data\flood_reports.csv</code>).</li>
+</ul></body></html>
